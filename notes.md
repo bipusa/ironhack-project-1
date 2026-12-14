@@ -1,0 +1,34 @@
+Day 1- Monday 14 Dec
+Objective: To understand the project and scribble the concept. Prepare the AWS infrastructure using Terraform
+
+What has been accomplished so far?
+-Initial Terraform files configuration completed.
+-Faced issues in writing configuration for keypair.tf and which algorithm to use: ED25519 or rsa
+-First day challenge was understanding how seperate infrastructure components work together.
+
+What is plan for tomorrow?
+creating S3 bucket and enabling versioning and state locking
+testing ssh access to all three servers
+testing outbound internet access from private servers
+later in the afternoon, working on manual applicaiton deployment part
+like installing reddis, postgresql on data server
+
+Learning: EC2 instance sizing
+
+I reviewed the project requirements and learned that I must justify my instance type choices.
+
+The worker needs more memory for .NET compilation. The data server needs memory and disk for Redis and PostgreSQL. The web server is lightweight, but I need to monitor memory usage because it runs two applications.
+
+
+1. Monday — Infrastructure configuration
+   All seven initial Terraform files configured and validated.
+2. Tuesday — Infrastructure provisioning and manual deployment
+   S3, Terraform apply, SSH, Redis, PostgreSQL, .NET, Python and Node.js.
+3. Wednesday — Complete deployment, systemd and automation
+   Dedicated service users, five systemd services, health checks and deploy.sh.
+4. Thursday — Testing and documentation
+   Idempotency, reboot testing, destroy and rebuild, README and architecture diagram.
+5. Friday — Presentation
+   Live voting demonstration, technical explanation and final teardown verification.
+
+
