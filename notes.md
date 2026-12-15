@@ -32,3 +32,26 @@ The worker needs more memory for .NET compilation. The data server needs memory 
    Live voting demonstration, technical explanation and final teardown verification.
 
 
+sudo grep -E '^(bind|protected-mode|port)' /etc/redis/redis.conf 
+this is to check where exactly resis is listening to. right now redis is expected to accpet only local coneections. we need to make it listen on its private network interface as well
+
+for automation in deploy.sh script we need 
+
+
+sudo sed -i "s/^bind .*/bind 127.0.0.1 ${DATA_IP}/" /etc/redis/redis.conf
+
+sudo sed -i 's/^protected-mode yes/protected-mode no/' /etc/redis/redis.conf
+
+sudo systemctl enable --now redis-server
+
+sudo systemctl restart redis-server
+
+Day 2: Tuesday
+
+Problem: PostgreSQL reported an invalid configuration at line 60 of postgresql.conf.
+
+Root cause: Incorrect quotation marks in the listen_addresses setting.
+
+Solution: Placed both addresses inside a single quoted, comma-separated string.
+
+Lesson learned: Different services have different configuration syntax. Always verify configuration changes and read error messages carefully.

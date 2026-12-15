@@ -11,6 +11,11 @@ terraform {
   # Optional (stretch goal): remote state in S3, with use_lockfile and versioning on the bucket.
   # The bucket is named votingapp-tfstate-<handle>-<account id> (create it once by hand: Terraform cannot use a
   # bucket that does not exist yet) and the backend goes here.
+  backend "s3" {
+    key          = "terraform.tfstate"
+    use_lockfile = true
+    encrypt      = true
+  }
 }
 
 # Your handle (your IAM user name, shortened). The whole class shares one AWS account.
