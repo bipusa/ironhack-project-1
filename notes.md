@@ -55,3 +55,23 @@ Root cause: Incorrect quotation marks in the listen_addresses setting.
 Solution: Placed both addresses inside a single quoted, comma-separated string.
 
 Lesson learned: Different services have different configuration syntax. Always verify configuration changes and read error messages carefully.
+
+Day 3 — Application Deployment & Data Tier Automation
+What I completed
+- Automated IP retrieval, SSH configuration, and Redis and PostgreSQL setup using Terraform outputs and Bash.
+- Configured database password storage outside Git and successfully tested infrastructure recreation.
+- Manually deployed Worker (.NET), Vote (Python/Gunicorn), and Result (Node.js).
+- Used SSH port forwarding to access the Vote application without opening additional ports.
+- Successfully tested the end-to-end voting process and verified votes in PostgreSQL.
+- Created a dedicated Worker user and prepared its systemd unit.
+What I learned
+- Bash scripting, idempotency, and dynamic configuration.
+- SDKs, runtimes, dependency management, and environment variables.
+- Secure credential handling, privileged ports, and SSH tunneling.
+- Differences between service health checks and end-to-end testing.
+
+Tomorrow's plan
+- Configure all applications as systemd services with dedicated users.
+- Enable non-root access to port 80 using Linux capabilities.
+- Automate the remaining manual deployment steps in deploy.sh.
+- Test deployment repeatability, idempotency, and automatic service startup after reboot.
