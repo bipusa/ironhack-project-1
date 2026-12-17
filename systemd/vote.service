@@ -1,0 +1,24 @@
+[Unit]
+Description=Voting Application Vote Service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=votingapp-vote
+Group=votingapp-vote
+WorkingDirectory=/opt/votingapp/vote
+
+Environment=HOME=/var/lib/votingapp-vote
+EnvironmentFile=/etc/votingapp/vote.env
+
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+ExecStart=/opt/votingapp/vote/.venv/bin/gunicorn app:app --bind 0.0.0.0:80 --workers 2 --log-file - --access-logfile -
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
